@@ -225,7 +225,8 @@ html[lang=ar] [data-l=ar],html[lang=en] [data-l=en]{display:revert}
     other: ['تعذّر التسجيل الآن. حاول بعد قليل أو راسل الدعم الفني', 'Registration failed for now. Try again shortly or contact support']};
   function show(url) { f.hidden = true; box.hidden = false; dl.href = url; }
   function fail(k) { var m = M[k] || M.other; er.textContent = '⛔ ' + (ar() ? m[0] : m[1]); go.disabled = false; }
-  try { var u = localStorage.getItem('reg_url'); if (u && /^https:\/\//.test(u)) show(u); } catch (e) {}
+  try { var u = localStorage.getItem('reg_url'); if (u && /^(https:\/\/|\/api\/download\?)/.test(u)) show(u); } catch (e) {}
+  try { if (!sessionStorage.getItem('hit')) { sessionStorage.setItem('hit', '1'); fetch(API + '/hit', {method: 'POST'}).catch(function () {}); } } catch (e) {}
   f.addEventListener('submit', function (e) {
     e.preventDefault(); er.textContent = '';
     var d = {name: $('r_name').value.trim(), username: $('r_user').value.trim(), email: $('r_mail').value.trim(), phone: $('r_phone').value.trim(), agree: $('r_ok').checked, website: $('r_web').value, lang: document.documentElement.lang};
