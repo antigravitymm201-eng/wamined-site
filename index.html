@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WA Mine&amp;D — نظّم محادثات واتساب على جهازك</title>
+<meta name="description" content="WA Mine&D: برنامج لويندوز يحوّل تصديرات واتساب إلى أرشيف منظَّم قابل للبحث. يعمل كله على جهازك بلا إنترنت ولا حسابات.">
+<link rel="icon" href="icon.png">
+<style>
+:root{--acc:#0b7a55;--accd:#075c40;--accbg:#e3f3ec;--ink:#14211c;--mut:#5a6b64;--line:#dfe7e3;--bg:#f6f8f7;--card:#fff;--gold:#b8860b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",Tahoma,system-ui,-apple-system,"Noto Sans Arabic",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75;font-size:17px}
+a{color:var(--acc)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;gap:12px;min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;text-decoration:none;color:var(--ink)}
+.brand img{width:34px;height:34px;border-radius:8px}
+nav{margin-inline-start:auto;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--mut);font-size:15px}
+nav a:hover{color:var(--acc)}
+.lang{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
+.hero{padding:64px 0 48px;text-align:center}
+.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.3;margin:0 0 14px}
+.hero h1 b{color:var(--acc)}
+.hero p{font-size:19px;color:var(--mut);max-width:720px;margin:0 auto 28px}
+.btn{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;padding:14px 30px;border-radius:12px;font-size:18px}
+.btn:hover{background:var(--accd)}
+.btn.ghost{background:transparent;color:var(--acc);border:2px solid var(--acc);padding:12px 26px}
+.under{margin-top:14px;font-size:14px;color:var(--mut)}
+.pills{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.pill{background:var(--accbg);color:var(--accd);border-radius:999px;padding:6px 16px;font-size:14.5px;font-weight:600}
+section{padding:48px 0}
+section.alt{background:var(--card);border-block:1px solid var(--line)}
+h2{font-size:28px;margin:0 0 8px;text-align:center}
+.sub{text-align:center;color:var(--mut);margin:0 auto 30px;max-width:680px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+section.alt .card{background:var(--bg)}
+.card h3{margin:0 0 6px;font-size:18.5px}
+.card p{margin:0;color:var(--mut);font-size:15.5px}
+.ic{font-size:26px;display:block;margin-bottom:6px}
+.priv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px;align-items:start}
+.priv ul{margin:0;padding-inline-start:22px}
+.priv li{margin-bottom:8px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0 auto;max-width:760px}
+.steps li{counter-increment:s;position:relative;padding:14px 62px 14px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+[dir=ltr] .steps li{padding:14px 16px 14px 62px}
+.steps li::before{content:counter(s);position:absolute;inset-inline-start:14px;top:14px;width:34px;height:34px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;display:grid;place-items:center}
+.steps small{display:block;color:var(--mut);font-size:14.5px}
+.dl{max-width:760px;margin:0 auto;text-align:center}
+table{width:100%;border-collapse:collapse;margin:22px 0 0;font-size:15px;text-align:start}
+td{border-top:1px solid var(--line);padding:9px 6px;vertical-align:top}
+td:first-child{color:var(--mut);white-space:nowrap;width:1%;padding-inline-end:18px}
+code{font-family:Consolas,"Courier New",monospace;font-size:13.5px;direction:ltr;unicode-bidi:embed;word-break:break-all;background:var(--bg);padding:1px 5px;border-radius:5px}
+.note{background:#fff8e6;border:1px solid #f0dca0;border-radius:12px;padding:14px 16px;font-size:15.5px;margin-top:20px;text-align:start}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:0 auto 10px;max-width:760px}
+summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 2px;color:var(--mut);font-size:15.5px}
+footer{padding:30px 0 40px;text-align:center;color:var(--mut);font-size:14.5px}
+footer b{color:var(--gold)}
+.tel{direction:ltr;unicode-bidi:embed}
+[data-l]{display:none}
+html[lang=ar] [data-l=ar],html[lang=en] [data-l=en]{display:revert}
+@media(max-width:640px){nav a{display:none}.hero{padding:40px 0 30px}section{padding:36px 0}}
+.reg{max-width:460px;margin:0 auto 18px;text-align:start;background:var(--card,#fff);border:1px solid rgba(0,0,0,.12);border-radius:14px;padding:18px 20px}
+.reg h3{margin:0 0 2px;font-size:19px}.reg .rsub{margin:0 0 12px;font-size:14px;opacity:.75}
+.reg label{display:block;font-size:14px;margin-bottom:10px}.reg input:not([type=checkbox]){display:block;width:100%;box-sizing:border-box;font:inherit;padding:9px 11px;margin-top:3px;border:1px solid rgba(0,0,0,.2);border-radius:9px;background:#fff;color:#16211d}
+.reg label.chk{display:flex;gap:8px;align-items:flex-start}.reg label.chk input{margin-top:6px}
+.reg .btn{width:100%;border:0;cursor:pointer;font:inherit;font-weight:700}.reg .btn[disabled]{opacity:.6;cursor:wait}
+.rerr{color:#b42318;font-weight:700;font-size:14px;margin:0 0 10px;min-height:0}.rok{font-weight:700;color:#0b7a55;margin:0 0 10px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#top"><img src="icon.png" alt=""><span>WA Mine&amp;D</span></a>
+  <nav>
+    <a href="#features"><span data-l="ar">المزايا</span><span data-l="en">Features</span></a>
+    <a href="#privacy"><span data-l="ar">الخصوصية</span><span data-l="en">Privacy</span></a>
+    <a href="#download"><span data-l="ar">التنزيل</span><span data-l="en">Download</span></a>
+    <a href="#faq"><span data-l="ar">أسئلة</span><span data-l="en">FAQ</span></a>
+    <button class="lang" id="lang" type="button">English</button>
+  </nav>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+  <h1 data-l="ar">محادثات واتساب كلها<br><b>أرشيف منظَّم على جهازك</b></h1>
+  <h1 data-l="en">All your WhatsApp chats,<br><b>organized on your own PC</b></h1>
+  <p data-l="ar">WA Mine&amp;D برنامج لويندوز يقرأ تصديرات واتساب ويحوّلها إلى أرشيف واحد: تبحث فيه، وتستخرج منه العروض والمواعيد والأوراق المهمة. يعمل كله على جهازك بلا إنترنت، ومحادثاتك لا تُرفع إلى أي مكان.</p>
+  <p data-l="en">WA Mine&amp;D is a Windows app that reads WhatsApp chat exports and turns them into one archive you can search, with offers, appointments and important papers pulled out for you. Everything runs on your PC with no internet, and your chats are never uploaded anywhere.</p>
+  <a class="btn" href="#download"><span data-l="ar">⬇ تنزيل لويندوز</span><span data-l="en">⬇ Download for Windows</span></a>
+  <div class="under"><span data-l="ar">الإصدار 1.0.0 · 60.7 ميجا · ويندوز 10 و11</span><span data-l="en">Version 1.0.0 · 60.7 MB · Windows 10 and 11</span></div>
+  <div class="pills">
+    <span class="pill"><span data-l="ar">🔒 بياناتك لا تغادر جهازك</span><span data-l="en">🔒 Your data never leaves your PC</span></span>
+    <span class="pill"><span data-l="ar">📴 يعمل بلا إنترنت</span><span data-l="en">📴 Works offline</span></span>
+    <span class="pill"><span data-l="ar">🌐 عربي · English · Français · Deutsch</span><span data-l="en">🌐 العربية · English · Français · Deutsch</span></span>
+  </div>
+</div></div>
+
+<section class="alt" id="features"><div class="wrap">
+  <h2><span data-l="ar">ماذا يفعل</span><span data-l="en">What it does</span></h2>
+  <p class="sub"><span data-l="ar">القسم الأول «Mind» يحلّل المجموعات، والثاني «Mine» يحفظ ما يخصّك.</span><span data-l="en">The "Mind" side analyses your groups; the "Mine" side keeps what is personal to you.</span></p>
+  <div class="grid">
+    <div class="card"><span class="ic">💬</span>
+      <h3><span data-l="ar">المحادثات كما تعرفها</span><span data-l="en">Chats as you know them</span></h3>
+      <p><span data-l="ar">قائمة المحادثات والمجموعات بصورها ووسائطها، مرتّبة بآخر رفع، مع معرض للصور والفيديو والروابط.</span><span data-l="en">Your chats and groups with their photos and media, ordered by latest upload, plus a gallery of images, videos and links.</span></p></div>
+    <div class="card"><span class="ic">🔎</span>
+      <h3><span data-l="ar">بحث شامل</span><span data-l="en">Search everything</span></h3>
+      <p><span data-l="ar">يبحث في نص الرسائل، وداخل الصور وملفات PDF وWord وExcel، وفي نص الرسائل الصوتية بعد تحويلها آلياً.</span><span data-l="en">Searches message text, inside images, PDF, Word and Excel files, and inside voice notes after automatic transcription.</span></p></div>
+    <div class="card"><span class="ic">📊</span>
+      <h3><span data-l="ar">تحليل العروض</span><span data-l="en">Offer analysis</span></h3>
+      <p><span data-l="ar">يفرز رسائل مجموعات العقارات إلى بيع وإيجار ومطلوب، ويرشّح الصفقات المتقابلة. الترشيحات اقتراحات تراجعها أنت.</span><span data-l="en">Sorts property-group messages into sale, rent and wanted, and suggests matching deals. Suggestions are for you to review.</span></p></div>
+    <div class="card"><span class="ic">🗺</span>
+      <h3><span data-l="ar">خريطة بلا إنترنت</span><span data-l="en">Offline map</span></h3>
+      <p><span data-l="ar">يضع العروض على خريطة محفوظة داخل البرنامج، فلا تُرسَل عناوينك إلى أي خدمة خرائط.</span><span data-l="en">Places offers on a map stored inside the app, so your addresses are not sent to any map service.</span></p></div>
+    <div class="card"><span class="ic">📁</span>
+      <h3><span data-l="ar">الأوراق والمستندات</span><span data-l="en">Papers and documents</span></h3>
+      <p><span data-l="ar">مجلدات تصنّفها كما تشاء لأوراقك المهمة، مع معاينة الصفحة الأولى وإدراج أي صورة من محادثة مباشرة.</span><span data-l="en">Folders you arrange yourself for important papers, with first-page preview and one-step filing of any image from a chat.</span></p></div>
+    <div class="card"><span class="ic">📅</span>
+      <h3><span data-l="ar">المواعيد</span><span data-l="en">Appointments</span></h3>
+      <p><span data-l="ar">يلتقط المواعيد من الرسائل ويعرضها في تقويم، وتفتح الرسالة الأصلية في مكانها للتأكد.</span><span data-l="en">Picks appointments out of messages into a calendar, and opens the original message in place so you can check it.</span></p></div>
+    <div class="card"><span class="ic">📒</span>
+      <h3><span data-l="ar">دليل الهاتف</span><span data-l="en">Phonebook</span></h3>
+      <p><span data-l="ar">يستورد جهات الاتصال من ملف vcf بصورها، ويربط الأرقام بأصحابها داخل المجموعات.</span><span data-l="en">Imports contacts and their photos from a vcf file and links numbers to names inside groups.</span></p></div>
+    <div class="card"><span class="ic">📱</span>
+      <h3><span data-l="ar">الرفع من الهاتف</span><span data-l="en">Upload from your phone</span></h3>
+      <p><span data-l="ar">تمسح رمز QR فترفع التصدير من الهاتف إلى الحاسب عبر الواي فاي المنزلي مباشرة، بلا كابل ولا خدمة وسيطة.</span><span data-l="en">Scan a QR code and send the export from your phone to the PC over your home Wi-Fi, with no cable and no third-party service.</span></p></div>
+    <div class="card"><span class="ic">🤖</span>
+      <h3><span data-l="ar">مساعد ذكي محلي</span><span data-l="en">Local assistant</span></h3>
+      <p><span data-l="ar">تسأل عن محتوى محادثاتك بلغتك. يعمل بنموذج على جهازك، لا بخدمة سحابية.</span><span data-l="en">Ask questions about your chats in plain language. It runs on a model on your PC, not a cloud service.</span></p></div>
+  </div>
+</div></section>
+
+<section id="privacy"><div class="wrap">
+  <h2><span data-l="ar">الخصوصية أولاً</span><span data-l="en">Privacy first</span></h2>
+  <p class="sub"><span data-l="ar">محادثاتك ملكك. البرنامج مصمَّم بحيث لا يحتاج أن يرسلها إلى أحد.</span><span data-l="en">Your chats are yours. The app is built so it never needs to send them anywhere.</span></p>
+  <div class="priv">
+    <div class="card"><h3><span data-l="ar">ما يبقى على جهازك</span><span data-l="en">What stays on your PC</span></h3>
+      <ul data-l="ar"><li>الرسائل والوسائط والأوراق وجهات الاتصال، كلها في مجلد واحد على حاسبك.</li><li>لا خادم لنا تُرفع إليه محادثاتك أو ملفاتك.</li><li>التسجيل قبل التنزيل يحفظ عندنا اسمك وبريدك ورقم واتساب فقط، للدعم الفني.</li><li>البحث والتحليل وقراءة النص من الصور تجري على الجهاز.</li><li>قفل بكلمة سر، وتشفير اختياري للبيانات.</li></ul>
+      <ul data-l="en"><li>Messages, media, papers and contacts all live in one folder on your computer.</li><li>No server of ours receives your chats or files.</li><li>Registering before the download stores only your name, email and WhatsApp number with us, for technical support.</li><li>Search, analysis and text recognition all run on the PC.</li><li>Password lock, with optional encryption of the data.</li></ul></div>
+    <div class="card"><h3><span data-l="ar">متى يتصل بالشبكة</span><span data-l="en">When it uses the network</span></h3>
+      <ul data-l="ar"><li>الرفع من الهاتف: داخل شبكتك المحلية فقط، بين هاتفك وحاسبك.</li><li>ربط التقويم ببريدك: اختياري ومغلق بالأصل، ولا يُرسل إلا المواعيد التي أكّدتَها أنت.</li><li>روابط الاستعلام عن رقم غير محفوظ: تفتح بضغطتك أنت فقط.</li></ul>
+      <ul data-l="en"><li>Phone upload: only inside your local network, between your phone and your PC.</li><li>Calendar link to your own mail account: optional and off by default; only appointments you confirmed are sent.</li><li>Lookup links for an unsaved number: opened only when you click them.</li></ul></div>
+  </div>
+</div></section>
+
+<section class="alt" id="download"><div class="wrap dl">
+  <h2><span data-l="ar">التنزيل والتثبيت</span><span data-l="en">Download and install</span></h2>
+  <p class="sub"><span data-l="ar">يعمل أسبوعاً كاملاً للتجربة بلا كود، وبعده يطلب كود تشغيل تحصل عليه من المطوّر.</span><span data-l="en">Runs for a full week as a trial with no code; after that it asks for an activation code you get from the developer.</span></p>
+  <form id="reg" class="reg" novalidate>
+    <h3><span data-l="ar">سجّل أولاً ثم نزّل</span><span data-l="en">Register first, then download</span></h3>
+    <p class="rsub"><span data-l="ar">تسجيل واحد لنتابع معك أي عطل ونرسل لك كود التشغيل.</span><span data-l="en">One registration, so we can follow up on any problem and send you the activation code.</span></p>
+    <label><span data-l="ar">الاسم الكامل</span><span data-l="en">Full name</span><input id="r_name" autocomplete="name" maxlength="80" required></label>
+    <label><span data-l="ar">اسم المستخدم (أحرف لاتينية وأرقام)</span><span data-l="en">Username (Latin letters and digits)</span><input id="r_user" dir="ltr" autocomplete="username" autocapitalize="off" maxlength="40" required></label>
+    <label><span data-l="ar">البريد الإلكتروني</span><span data-l="en">Email address</span><input id="r_mail" dir="ltr" type="email" autocomplete="email" maxlength="120" required></label>
+    <label><span data-l="ar">رقم واتساب بمفتاح الدولة</span><span data-l="en">WhatsApp number with country code</span><input id="r_phone" dir="ltr" type="tel" inputmode="tel" autocomplete="tel" placeholder="+201001234567" maxlength="20" required></label>
+    <input id="r_web" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" aria-hidden="true">
+    <label class="chk"><input type="checkbox" id="r_ok"><span><span data-l="ar">أوافق على حفظ هذه البيانات لدى المطوّر للدعم الفني. محادثاتي وملفاتي لا تُرسل.</span><span data-l="en">I agree that the developer stores these details for technical support. My chats and files are not sent.</span></span></label>
+    <div id="r_err" class="rerr" role="alert"></div>
+    <button class="btn" id="r_go" type="submit"><span data-l="ar">تسجيل وإظهار رابط التنزيل</span><span data-l="en">Register and show the download link</span></button>
+  </form>
+  <div id="dlbox" hidden>
+    <p class="rok"><span data-l="ar">✅ تم التسجيل. شكراً لك.</span><span data-l="en">✅ Registered. Thank you.</span></p>
+    <a class="btn" id="dl" href="#" download><span data-l="ar">⬇ WAMineD_Setup.zip</span><span data-l="en">⬇ WAMineD_Setup.zip</span></a>
+  </div>
+  <table>
+    <tr><td><span data-l="ar">النسخة</span><span data-l="en">Build</span></td><td><span id="sv">1.0.0</span> · <span id="sd">2026-12-27</span></td></tr>
+    <tr><td><span data-l="ar">الحجم</span><span data-l="en">Size</span></td><td><span data-l="ar">60.7 ميجا (63,604,015 بايت)</span><span data-l="en">60.7 MB (63,604,015 bytes)</span></td></tr>
+    <tr><td><span data-l="ar">النظام</span><span data-l="en">System</span></td><td><span data-l="ar">ويندوز 10 أو 11، 64-بت. لا يحتاج بايثون ولا إنترنت.</span><span data-l="en">Windows 10 or 11, 64-bit. No Python and no internet needed.</span></td></tr>
+    <tr><td>SHA-256</td><td><code>5554c3ec80047741d9a19464bd541c85bfecbaede8ebaa2fffdcef22682c560b</code></td></tr>
+  </table>
+  <ol class="steps" style="margin-top:26px;text-align:start">
+    <li><span data-l="ar">فُكّ ضغط الملف كله في أي مجلد.</span><span data-l="en">Extract the whole zip into any folder.</span></li>
+    <li><span data-l="ar">انقر مرتين على <code>Install.cmd</code></span><span data-l="en">Double-click <code>Install.cmd</code></span>
+      <small><span data-l="ar">قد يعرض ويندوز تحذير «ناشر غير معروف» لأن البرنامج غير موقَّع رقمياً بعد: اختر «مزيد من المعلومات» ثم «تشغيل على أي حال».</span><span data-l="en">Windows may show an "unknown publisher" warning because the app is not code-signed yet: choose "More info", then "Run anyway".</span></small></li>
+    <li><span data-l="ar">وافق على نافذة صلاحية المسؤول.</span><span data-l="en">Accept the administrator prompt.</span>
+      <small><span data-l="ar">تفتح منفذاً واحداً للشبكة المحلية كي يعمل الرفع من الهاتف. باقي البرنامج يعمل بدونها.</span><span data-l="en">It opens one port to the local network so phone upload works. The rest of the app works without it.</span></small></li>
+    <li><span data-l="ar">افتح «WA Mine&amp;D» من سطح المكتب وابدأ العمل مباشرة.</span><span data-l="en">Open "WA Mine&amp;D" from the desktop and start working right away.</span>
+      <small><span data-l="ar">التجربة سبعة أيام من أول تشغيل. بعدها تظهر شاشة تطلب الكود وفيها «رقم هذا الجهاز»؛ أرسله للمطوّر لتحصل على الكود. بياناتك تبقى على جهازك كما هي.</span><span data-l="en">The trial lasts seven days from the first run. After that a screen asks for the code and shows "This device's number"; send it to the developer to get a code. Your data stays on your PC as it is.</span></small></li>
+  </ol>
+  <div class="note"><span data-l="ar">للتحقق من سلامة الملف بعد التنزيل، افتح PowerShell في مجلد التنزيل واكتب: <code>Get-FileHash WAMineD_Setup.zip</code> ثم قارن الناتج بقيمة SHA-256 أعلاه.</span><span data-l="en">To check the file after downloading, open PowerShell in the download folder and run <code>Get-FileHash WAMineD_Setup.zip</code>, then compare the result with the SHA-256 value above.</span></div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2><span data-l="ar">أسئلة شائعة</span><span data-l="en">Common questions</span></h2>
+  <p class="sub"></p>
+  <details><summary><span data-l="ar">كيف أُدخل محادثاتي؟</span><span data-l="en">How do I get my chats in?</span></summary>
+    <p><span data-l="ar">من واتساب على الهاتف: افتح المحادثة ← المزيد ← «تصدير المحادثة»، ثم ارفع الملف من صفحة الهاتف التي يفتحها رمز QR، أو انسخه إلى الحاسب واستورده من البرنامج.</span><span data-l="en">In WhatsApp on your phone: open the chat → More → "Export chat", then upload the file through the phone page that the QR code opens, or copy it to the PC and import it from the app.</span></p></details>
+  <details><summary><span data-l="ar">هل يقرأ واتساب مباشرة أو يرسل رسائل؟</span><span data-l="en">Does it read WhatsApp directly or send messages?</span></summary>
+    <p><span data-l="ar">لا. يقرأ ملفات التصدير التي تعطيها له أنت، ولا يرسل شيئاً باسمك ولا يدخل إلى حسابك.</span><span data-l="en">No. It reads the export files you give it. It does not send anything on your behalf and does not log in to your account.</span></p></details>
+  <details><summary><span data-l="ar">أين تُحفظ بياناتي؟ وكيف أحذفها؟</span><span data-l="en">Where is my data kept, and how do I delete it?</span></summary>
+    <p><span data-l="ar">في المجلد <code>%LOCALAPPDATA%\WAMineD</code> على حاسبك. <code>Uninstall.cmd</code> يزيل البرنامج ويُبقي بياناتك؛ لحذفها احذف المجلد نفسه.</span><span data-l="en">In the folder <code>%LOCALAPPDATA%\WAMineD</code> on your PC. <code>Uninstall.cmd</code> removes the app and keeps your data; to delete the data, delete that folder.</span></p></details>
+  <details><summary><span data-l="ar">قراءة النص العربي من الصور لا تعمل؟</span><span data-l="en">Arabic text in images is not recognised?</span></summary>
+    <p><span data-l="ar">البرنامج يستعمل قارئ النصوص المدمج في ويندوز. أضف اللغة العربية من الإعدادات ← الوقت واللغة ← اللغة، مع ميزة «التعرّف الضوئي على الحروف».</span><span data-l="en">The app uses the text reader built into Windows. Add Arabic under Settings → Time &amp; Language → Language, including the "Optical character recognition" feature.</span></p></details>
+  <details><summary><span data-l="ar">هل للبرنامج علاقة بشركة واتساب؟</span><span data-l="en">Is this affiliated with WhatsApp?</span></summary>
+    <p><span data-l="ar">لا. WA Mine&amp;D برنامج مستقل، غير تابع لواتساب ولا لشركة Meta ولا معتمَد منهما. «واتساب» علامة تجارية لأصحابها.</span><span data-l="en">No. WA Mine&amp;D is an independent program, not affiliated with or endorsed by WhatsApp or Meta. "WhatsApp" is a trademark of its owners.</span></p></details>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div data-l="ar">كافة الحقوق محفوظة لمطوّر WA Mine&amp;D <b>«د. م./ أحمد الرفاعى»</b><br>للتواصل والدعم الفني: <span class="tel">+201028280000</span>، <a class="tel" href="mailto:support@wamined.com">support@wamined.com</a></div>
+  <div data-l="en">All rights reserved to the developer of WA Mine&amp;D<br>Contact &amp; technical support: <span class="tel">+201028280000</span>, <a class="tel" href="mailto:support@wamined.com">support@wamined.com</a></div>
+</div></footer>
+
+<script>
+(function () {
+  var b = document.getElementById('lang'), h = document.documentElement;
+  var T = {ar: 'WA Mine&D — نظّم محادثات واتساب على جهازك', en: 'WA Mine&D — organize your WhatsApp chats on your own PC'};
+  function set(l) { h.lang = l; h.dir = l === 'ar' ? 'rtl' : 'ltr'; b.textContent = l === 'ar' ? 'English' : 'العربية'; document.title = T[l]; try { localStorage.setItem('site_lang', l); } catch (e) {} }
+  var s = null; try { s = localStorage.getItem('site_lang'); } catch (e) {}
+  set(s || ((navigator.language || 'ar').slice(0, 2) === 'ar' ? 'ar' : 'en'));
+  b.onclick = function () { set(h.lang === 'ar' ? 'en' : 'ar'); };
+})();
+// التسجيل قبل التنزيل: البيانات تُحفظ في قاعدة الموقع، ورابط الحزمة يعود من الخدمة بعد التسجيل
+(function () {
+  var API = window.REG_API || '/api';
+  var f = document.getElementById('reg'), box = document.getElementById('dlbox'), dl = document.getElementById('dl'), er = document.getElementById('r_err'), go = document.getElementById('r_go');
+  var $ = function (i) { return document.getElementById(i); }, ar = function () { return document.documentElement.lang === 'ar'; };
+  var M = {name: ['اكتب اسمك الكامل', 'Enter your full name'], username: ['اسم المستخدم: ثلاثة أحرف لاتينية أو أرقام على الأقل، بلا مسافات', 'Username: at least three Latin letters or digits, no spaces'],
+    email: ['اكتب بريداً إلكترونياً صحيحاً', 'Enter a valid email address'], phone: ['اكتب رقم واتساب بمفتاح الدولة، مثل ‎+201001234567', 'Enter the WhatsApp number with country code, e.g. +201001234567'],
+    agree: ['علِّم على الموافقة أولاً', 'Tick the consent box first'], rate: ['محاولات كثيرة من هذا الاتصال. حاول بعد ساعة', 'Too many attempts from this connection. Try again in an hour'],
+    net: ['تعذّر الوصول إلى خدمة التسجيل. تحقق من الإنترنت ثم حاول', 'Could not reach the registration service. Check your connection and try again'],
+    other: ['تعذّر التسجيل الآن. حاول بعد قليل أو راسل الدعم الفني', 'Registration failed for now. Try again shortly or contact support']};
+  function show(url) { f.hidden = true; box.hidden = false; dl.href = url; }
+  function fail(k) { var m = M[k] || M.other; er.textContent = '⛔ ' + (ar() ? m[0] : m[1]); go.disabled = false; }
+  try { var u = localStorage.getItem('reg_url'); if (u && /^https:\/\//.test(u)) show(u); } catch (e) {}
+  f.addEventListener('submit', function (e) {
+    e.preventDefault(); er.textContent = '';
+    var d = {name: $('r_name').value.trim(), username: $('r_user').value.trim(), email: $('r_mail').value.trim(), phone: $('r_phone').value.trim(), agree: $('r_ok').checked, website: $('r_web').value, lang: document.documentElement.lang};
+    if (d.name.length < 3) return fail('name');
+    if (!/^[A-Za-z0-9_.\-]{3,40}$/.test(d.username)) return fail('username');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(d.email)) return fail('email');
+    var n = d.phone.replace(/\D/g, ''); if (n.length < 10 || n.length > 15) return fail('phone');
+    if (!d.agree) return fail('agree');
+    go.disabled = true;
+    fetch(API + '/register', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(d)})
+      .then(function (r) { return r.json().then(function (j) { return [r.status, j]; }); })
+      .then(function (x) { var j = x[1]; if (j && j.ok && j.url) { try { localStorage.setItem('reg_url', j.url); } catch (e) {} show(j.url); } else fail(j && j.error); })
+      .catch(function () { fail('net'); });
+  });
+})();
+</script>
+</body>
+</html>

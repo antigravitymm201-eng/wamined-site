@@ -1,0 +1,6 @@
+# site files only: never the installer, keys or user data
+*.zip
+*.key
+*.db
+*.exe
+data/

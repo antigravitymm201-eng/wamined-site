@@ -1,0 +1,9 @@
+{
+ "version": "1.0.0",
+ "date": "2026-12-27",
+ "size": 63604015,
+ "sha256": "5554c3ec80047741d9a19464bd541c85bfecbaede8ebaa2fffdcef22682c560b",
+ "url": "https://files.wamined.com/WAMineD_Setup.zip",
+ "notes_ar": "قفل التطبيق بكلمة مرور ورمز OTP، بحث داخل نصوص الملفات والصوتيات، إصلاح أسماء المرفقات العربية.",
+ "notes_en": "App lock with password and OTP, search inside file and voice-note text, fixed Arabic attachment names."
+}

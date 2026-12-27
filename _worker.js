@@ -1,0 +1,105 @@
+// WA Mine&D — خدمة التسجيل قبل التنزيل (Cloudflare Pages: هذا الملف _worker.js بجوار index.html + قاعدة D1)
+// الروابط:  POST /api/register  يسجّل ويردّ رابط التنزيل   ·   GET /admin  لوحة المطوّر (بكلمة سر)   ·   GET /admin.csv  تصدير لإكسل
+// الإعداد في لوحة Cloudflare (مشروع Pages ← Settings):  Binding لقاعدة D1 باسم DB   ·   Secret باسم ADMIN_KEY (كلمة سر اللوحة)
+// اختياري: Variable باسم DOWNLOAD_URL إن تغيّر رابط الحزمة.
+const ORIGINS = ['https://wamined.com', 'https://www.wamined.com'];
+const DEFAULT_URL = 'https://files.wamined.com/WAMineD_Setup.zip';
+let ready = false;
+
+async function init(env) {
+  if (ready) return;
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS registrations (id INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT NOT NULL, name TEXT NOT NULL, username TEXT NOT NULL, email TEXT NOT NULL, phone TEXT NOT NULL, lang TEXT, country TEXT, iph TEXT, note TEXT)').run();
+  await env.DB.prepare('CREATE INDEX IF NOT EXISTS ix_reg_iph ON registrations (iph, at)').run();
+  ready = true;
+}
+
+const json = (obj, status, extra) => new Response(JSON.stringify(obj), {status: status || 200, headers: Object.assign({'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store'}, extra || {})});
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+
+async function sha(s) {
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+}
+
+async function register(req, env, cors) {
+  let d;
+  try { d = await req.json(); } catch (e) { return json({error: 'bad'}, 400, cors); }
+  if (!d || typeof d !== 'object') return json({error: 'bad'}, 400, cors);
+  const one = k => String(d[k] == null ? '' : d[k]).trim();
+  const url = env.DOWNLOAD_URL || DEFAULT_URL;
+  if (one('website')) return json({ok: true, url: url}, 200, cors);          // خانةٌ مخفيّة لا يملؤها إلا آليّ
+  const name = one('name').slice(0, 80), username = one('username').slice(0, 40), email = one('email').slice(0, 120).toLowerCase();
+  const phone = one('phone').replace(/\D/g, '');
+  if (name.length < 3) return json({error: 'name'}, 400, cors);
+  if (!/^[A-Za-z0-9_.\-]{3,40}$/.test(username)) return json({error: 'username'}, 400, cors);
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) return json({error: 'email'}, 400, cors);
+  if (phone.length < 10 || phone.length > 15) return json({error: 'phone'}, 400, cors);
+  if (d.agree !== true) return json({error: 'agree'}, 400, cors);
+  await init(env);
+  const ip = req.headers.get('CF-Connecting-IP') || '';
+  const iph = (await sha(ip + '|' + (env.ADMIN_KEY || ''))).slice(0, 16);   // بصمةٌ لا العنوانُ نفسُه: لحدّ التكرار فقط
+  const hourAgo = new Date(Date.now() - 3600e3).toISOString();
+  const cnt = await env.DB.prepare('SELECT COUNT(*) AS n FROM registrations WHERE iph = ? AND at > ?').bind(iph, hourAgo).first();
+  if (cnt && cnt.n >= 5) return json({error: 'rate'}, 429, cors);
+  const lang = one('lang').slice(0, 5), country = (req.cf && req.cf.country) || '';
+  await env.DB.prepare('INSERT INTO registrations (at, name, username, email, phone, lang, country, iph) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
+    .bind(new Date().toISOString(), name, username, email, phone, lang, country, iph).run();
+  return json({ok: true, url: url}, 200, cors);
+}
+
+async function authed(req, env) {
+  if (!env.ADMIN_KEY) return false;
+  const h = req.headers.get('Authorization') || '';
+  if (!h.startsWith('Basic ')) return false;
+  let pass = '';
+  try { const t = atob(h.slice(6)); pass = t.slice(t.indexOf(':') + 1); } catch (e) { return false; }
+  return (await sha('k|' + pass)) === (await sha('k|' + env.ADMIN_KEY));     // مقارنةُ بصمتين لا نصّين
+}
+
+const deny = () => new Response('Authentication required', {status: 401, headers: {'WWW-Authenticate': 'Basic realm="WA Mine&D admin", charset="UTF-8"', 'Cache-Control': 'no-store'}});
+
+async function admin(req, env, csv) {
+  if (!env.ADMIN_KEY) return new Response('ADMIN_KEY is not set in the Pages project settings.', {status: 503});
+  if (!(await authed(req, env))) return deny();
+  await init(env);
+  const rows = (await env.DB.prepare('SELECT id, at, name, username, email, phone, lang, country FROM registrations ORDER BY id DESC LIMIT 5000').all()).results || [];
+  if (csv) {
+    const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+    const safe = v => /^[=+\-@\t\r]/.test(String(v == null ? '' : v)) ? "'" + v : v;      // خانةٌ تبدأ بـ= لا تُنفَّذ معادلةً في Excel
+    const body = '\ufeff' + ['id,date,name,username,email,whatsapp,lang,country'].concat(rows.map(r => [r.id, r.at, safe(r.name), safe(r.username), safe(r.email), '+' + r.phone, r.lang, r.country].map(q).join(','))).join('\r\n');
+    return new Response(body, {headers: {'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': 'attachment; filename="wamined_registrations.csv"', 'Cache-Control': 'no-store'}});
+  }
+  const tr = rows.map(r => '<tr><td>' + r.id + '</td><td dir="ltr">' + esc(String(r.at).slice(0, 16).replace('T', ' ')) + '</td><td>' + esc(r.name) + '</td><td dir="ltr">' + esc(r.username) +
+    '</td><td dir="ltr"><a href="mailto:' + esc(r.email) + '">' + esc(r.email) + '</a></td><td dir="ltr"><a target="_blank" rel="noopener" href="https://wa.me/' + esc(r.phone) + '">+' + esc(r.phone) + '</a></td><td>' + esc(r.country) + '</td><td>' + esc(r.lang) + '</td></tr>').join('');
+  const html = '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>WA Mine&amp;D — المسجَّلون</title>' +
+    '<style>body{margin:0;background:#f4f6f5;color:#16211d;font:15px/1.7 "Segoe UI",Tahoma,sans-serif}.w{max-width:1100px;margin:0 auto;padding:18px}h1{font-size:22px;color:#0b7a55;margin:0 0 10px}' +
+    '.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}input{font:inherit;padding:8px 10px;border:1px solid #dde3e0;border-radius:8px;flex:1;min-width:200px}' +
+    'a.b{background:#0b7a55;color:#fff;text-decoration:none;padding:8px 16px;border-radius:8px}table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #dde3e0}' +
+    'th,td{padding:7px 10px;border-bottom:1px solid #eef1f0;text-align:start;vertical-align:top}th{background:#e3f3ec;position:sticky;top:0}.o{overflow:auto;max-height:78vh}</style></head><body><div class="w">' +
+    '<h1>WA Mine&amp;D — المسجَّلون (' + rows.length + ')</h1><div class="bar"><input id="q" type="search" placeholder="بحث بالاسم أو البريد أو الرقم"><a class="b" href="/admin.csv">⬇ تنزيل Excel (CSV)</a></div>' +
+    '<div class="o"><table><thead><tr><th>#</th><th>التاريخ (UTC)</th><th>الاسم</th><th>اسم المستخدم</th><th>البريد</th><th>واتساب</th><th>الدولة</th><th>اللغة</th></tr></thead><tbody id="tb">' + tr + '</tbody></table></div></div>' +
+    '<script>document.getElementById("q").oninput=function(){var v=this.value.toLowerCase();document.querySelectorAll("#tb tr").forEach(function(r){r.style.display=r.textContent.toLowerCase().indexOf(v)<0?"none":""})}</script></body></html>';
+  return new Response(html, {headers: {'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex'}});
+}
+
+export default {
+  async fetch(req, env) {
+    const u = new URL(req.url), origin = req.headers.get('Origin') || '';
+    const cors = ORIGINS.includes(origin) ? {'Access-Control-Allow-Origin': origin, 'Vary': 'Origin'} : {};
+    try {
+      if (u.pathname === '/api/register') {
+        if (req.method === 'OPTIONS') return new Response(null, {status: 204, headers: Object.assign({'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '86400'}, cors)});
+        if (req.method !== 'POST') return json({error: 'method'}, 405, cors);
+        if (!env.DB) return json({error: 'setup'}, 503, cors);
+        return await register(req, env, cors);
+      }
+      if (u.pathname === '/admin' || u.pathname === '/admin.csv') {
+        if (!env.DB) return new Response('D1 binding "DB" is missing in the Pages project settings.', {status: 503});
+        return await admin(req, env, u.pathname.endsWith('.csv'));
+      }
+    } catch (e) {
+      return json({error: 'server'}, 500, cors);
+    }
+    return env.ASSETS.fetch(req);                   // كلُّ ما عدا ذلك: صفحاتُ الموقع نفسُها
+  }
+};
