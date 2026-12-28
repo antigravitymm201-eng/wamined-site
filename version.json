@@ -1,9 +1,9 @@
 {
- "version": "1.0.0",
- "date": "2026-12-27",
- "size": 63604015,
- "sha256": "5554c3ec80047741d9a19464bd541c85bfecbaede8ebaa2fffdcef22682c560b",
+ "version": "1.0.1",
+ "date": "2026-12-28",
+ "size": 63603728,
+ "sha256": "8538d63f8b14665e86703fc9e3650a0e6a97b6fd25c504b2d6a28655c8a19dcc",
  "url": "https://files.wamined.com/WAMineD_Setup.zip",
- "notes_ar": "قفل التطبيق بكلمة مرور ورمز OTP، بحث داخل نصوص الملفات والصوتيات، إصلاح أسماء المرفقات العربية.",
- "notes_en": "App lock with password and OTP, search inside file and voice-note text, fixed Arabic attachment names."
+ "notes_ar": "إصلاح: تصدير واتساب من هاتف أندرويد بواجهة عربية كان لا يُقرأ («صيغة غير معروفة»).",
+ "notes_en": "Fix: WhatsApp exports from Android phones with an Arabic interface were not read (\"unknown format\")."
 }
