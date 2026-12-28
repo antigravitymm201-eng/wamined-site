@@ -36,6 +36,31 @@ html[lang=ar] [data-l=ar],html[lang=en] [data-l=en],html[lang=fr] [data-l=fr],ht
 html[data-os=android] [data-os=android],html[data-os=iphone] [data-os=iphone]{display:revert}
 html[data-os=android] div.step[data-os=android],html[data-os=iphone] div.step[data-os=iphone]{display:grid}
 @media(max-width:700px){.step{grid-template-columns:minmax(0,1fr)}nav a{display:none}}
+/* glass 2026-12-28: same look as the home page */
+:root{--glass:rgba(255,255,255,.62);--edge:rgba(255,255,255,.9);--gsh:0 1px 0 rgba(255,255,255,.9) inset,0 18px 40px -22px rgba(8,60,42,.35),0 2px 6px rgba(8,60,42,.05)}
+html{overflow-x:clip}body{background:#eaf3ef;position:relative;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60vmax 60vmax at 12% 0%,rgba(46,204,150,.34),transparent 60%),radial-gradient(55vmax 55vmax at 92% 8%,rgba(90,200,250,.26),transparent 60%),radial-gradient(60vmax 60vmax at 80% 100%,rgba(11,122,85,.22),transparent 62%),radial-gradient(45vmax 45vmax at 6% 96%,rgba(255,214,120,.22),transparent 60%),linear-gradient(180deg,#f4faf7,#e6f1ec);background-size:140% 140%;background-position:0% 0%;animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{to{background-position:100% 100%}}
+@media(prefers-reduced-motion:reduce){body::before{animation:none}}
+header{background:transparent;border:0;top:10px;padding:0 12px}
+header .wrap{max-width:904px;background:var(--glass);border:1px solid var(--edge);border-radius:22px;-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);box-shadow:var(--gsh)}
+.brand img{border-radius:10px;box-shadow:0 4px 10px -4px rgba(11,122,85,.6)}
+.langs{background:rgba(255,255,255,.55);border-radius:14px;padding:3px}
+.langs button{border:0;background:transparent;border-radius:11px}
+.langs button[aria-pressed=true]{background:linear-gradient(180deg,#18b07d,#0b7a55);box-shadow:0 1px 0 rgba(255,255,255,.45) inset,0 6px 12px -8px rgba(11,122,85,.8)}
+h1{margin-top:46px;letter-spacing:-.01em;background:linear-gradient(90deg,#0b7a55,#18b07d 45%,#2b9fd6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.os button{background:var(--glass);border:1px solid var(--edge);box-shadow:var(--gsh);transition:transform .15s}
+.os button:hover{transform:translateY(-2px)}
+.os button[aria-pressed=true],.btn{background:linear-gradient(180deg,#18b07d,#0b7a55);color:#fff;border-color:#0b7a55;box-shadow:0 1px 0 rgba(255,255,255,.45) inset,0 14px 24px -14px rgba(11,122,85,.9)}
+.btn{border-radius:999px;padding:14px 34px;transition:transform .15s}.btn:hover{transform:translateY(-2px)}
+.need,.step,details{background:var(--glass);border:1px solid var(--edge);box-shadow:var(--gsh)}
+.need{border-radius:20px}.step{border-radius:24px;padding:20px}details{border-radius:16px}
+.num{background:linear-gradient(180deg,#18b07d,#0b7a55);box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 8px 14px -8px rgba(11,122,85,.8)}
+.shot{border-radius:16px;background:rgba(227,243,236,.75);border:1px solid var(--edge)}
+.note{background:rgba(255,248,230,.7);border-color:rgba(240,220,160,.9);border-radius:16px;box-shadow:var(--gsh)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){header .wrap{background:rgba(255,255,255,.94)}}
+@media(max-width:700px){header{top:6px;padding:0 8px}}
+
 </style>
 </head>
 <body>
