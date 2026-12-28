@@ -3,7 +3,7 @@
  "date": "2026-12-28",
  "size": 48549264,
  "sha256": "c9966389bc8f5a8bfe8b69d47eca4ee983ee0fea2250af62be5564a724628485",
- "url": "https://files.wamined.com/WAMineD_Setup.zip",
+ "url": "https://files.wamined.com/WAMineD_Setup.zip?v=c9966389bc8f",
  "notes_ar": "إصلاح: تصدير واتساب من هاتف أندرويد بواجهة عربية كان لا يُقرأ («صيغة غير معروفة»).",
  "notes_en": "Fix: WhatsApp exports from Android phones with an Arabic interface were not read (\"unknown format\")."
 }
