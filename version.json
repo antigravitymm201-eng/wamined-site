@@ -3,7 +3,7 @@
  "date": "2026-12-28",
  "size": 48600226,
  "sha256": "12d6c7b030b5b84bb3714844fa6977d9091d22ac5679a9bdf40a49f1585071f0",
- "url": "https://files.wamined.com/WAMineD_Setup.zip?v=12d6c7b030b5",
+ "url": "https://files.wamined.com/WAMineD_Setup_1.4.0.zip?v=12d6c7b030b5",
  "notes_ar": "جديد: واجهة زجاجية جديدة للبرنامج والموقع. تحسين: «تصحيح تلقائي» صار داخل دليل الهاتف بدل تبويب مستقل. جديد: قراءة نسخة آيفون المحلية (التي يصنعها iTunes أو Apple Devices على الحاسب، غير المشفّرة) — كل محادثات واتساب ووسائطها دفعة واحدة، مع الاستيراد التلقائي كلما تجددت النسخة. جديد: استيراد تلقائي لنسخة أندرويد — البرنامج يراقب مجلد النسخة ويُدخل الرسائل الجديدة وحدها كلما تغيّرت، بلا تدخل منك. جديد: استيراد نسخة أندرويد الكاملة (msgstore.db.crypt15 مع مجلد الوسائط) بمفتاح الـ64 خانة، كل المحادثات دفعة واحدة. جديد: كل مستخدم على الحاسب يختار مجلد حفظ بياناته المستقل. تحسين: قراءة ملفات PDF بمكتبة أخف، وملف تثبيت واحد WAMineD_Setup.exe مع اتفاقية الترخيص.",
  "notes_en": "New: a fresh glass-style look for the app and the website. Improved: Auto-correct now lives inside the Phonebook instead of a separate tab. New: reads the iPhone local backup (made by iTunes or Apple Devices on the PC, unencrypted) — all WhatsApp chats and media at once, with automatic import whenever the backup is renewed. New: automatic Android backup import — the program watches the backup folder and imports only new messages whenever it changes. New: import a full Android backup (msgstore.db.crypt15 plus the Media folder) with your 64-digit key, all chats at once. New: each user on the PC can choose a separate data folder. Improved: lighter PDF reading library, and a single WAMineD_Setup.exe installer with the licence agreement."
 }
