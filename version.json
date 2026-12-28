@@ -1,9 +1,9 @@
 {
- "version": "1.0.1",
+ "version": "1.1.0",
  "date": "2026-12-28",
- "size": 48549264,
- "sha256": "c9966389bc8f5a8bfe8b69d47eca4ee983ee0fea2250af62be5564a724628485",
- "url": "https://files.wamined.com/WAMineD_Setup.zip?v=c9966389bc8f",
- "notes_ar": "إصلاح: تصدير واتساب من هاتف أندرويد بواجهة عربية كان لا يُقرأ («صيغة غير معروفة»).",
- "notes_en": "Fix: WhatsApp exports from Android phones with an Arabic interface were not read (\"unknown format\")."
+ "size": 48568358,
+ "sha256": "b9628dbfffa737e082436d7783a6babe722a1ea8ed656c296599a58471e91110",
+ "url": "https://files.wamined.com/WAMineD_Setup.zip?v=b9628dbfffa7",
+ "notes_ar": "جديد: استيراد نسخة أندرويد الكاملة (msgstore.db.crypt15 مع مجلد الوسائط) بمفتاح الـ64 خانة، كل المحادثات دفعة واحدة. جديد: كل مستخدم على الحاسب يختار مجلد حفظ بياناته المستقل. تحسين: قراءة ملفات PDF بمكتبة أخف، وملف تثبيت واحد WAMineD_Setup.exe مع اتفاقية الترخيص.",
+ "notes_en": "New: import a full Android backup (msgstore.db.crypt15 plus the Media folder) with your 64-digit key, all chats at once. New: each user on the PC can choose a separate data folder. Improved: lighter PDF reading library, and a single WAMineD_Setup.exe installer with the licence agreement."
 }
