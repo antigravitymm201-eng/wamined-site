@@ -1,9 +1,9 @@
 {
- "version": "1.1.0",
+ "version": "1.2.0",
  "date": "2026-12-28",
- "size": 48568358,
- "sha256": "b9628dbfffa737e082436d7783a6babe722a1ea8ed656c296599a58471e91110",
- "url": "https://files.wamined.com/WAMineD_Setup.zip?v=b9628dbfffa7",
- "notes_ar": "جديد: استيراد نسخة أندرويد الكاملة (msgstore.db.crypt15 مع مجلد الوسائط) بمفتاح الـ64 خانة، كل المحادثات دفعة واحدة. جديد: كل مستخدم على الحاسب يختار مجلد حفظ بياناته المستقل. تحسين: قراءة ملفات PDF بمكتبة أخف، وملف تثبيت واحد WAMineD_Setup.exe مع اتفاقية الترخيص.",
- "notes_en": "New: import a full Android backup (msgstore.db.crypt15 plus the Media folder) with your 64-digit key, all chats at once. New: each user on the PC can choose a separate data folder. Improved: lighter PDF reading library, and a single WAMineD_Setup.exe installer with the licence agreement."
+ "size": 48576178,
+ "sha256": "77205692268efd184eef9d853de402be94585cf2eaae0b104fb34dc35dbed060",
+ "url": "https://files.wamined.com/WAMineD_Setup.zip?v=77205692268e",
+ "notes_ar": "جديد: استيراد تلقائي لنسخة أندرويد — البرنامج يراقب مجلد النسخة ويُدخل الرسائل الجديدة وحدها كلما تغيّرت، بلا تدخل منك. جديد: استيراد نسخة أندرويد الكاملة (msgstore.db.crypt15 مع مجلد الوسائط) بمفتاح الـ64 خانة، كل المحادثات دفعة واحدة. جديد: كل مستخدم على الحاسب يختار مجلد حفظ بياناته المستقل. تحسين: قراءة ملفات PDF بمكتبة أخف، وملف تثبيت واحد WAMineD_Setup.exe مع اتفاقية الترخيص.",
+ "notes_en": "New: automatic Android backup import — the program watches the backup folder and imports only new messages whenever it changes. New: import a full Android backup (msgstore.db.crypt15 plus the Media folder) with your 64-digit key, all chats at once. New: each user on the PC can choose a separate data folder. Improved: lighter PDF reading library, and a single WAMineD_Setup.exe installer with the licence agreement."
 }
