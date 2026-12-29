@@ -155,6 +155,16 @@ footer{color:#4a5f56}
 .origin h3{margin:2px 0 6px;font-size:20px}.origin p{margin:0;color:var(--mut,#5a6b64);line-height:1.9}
 @media(max-width:600px){.origin{flex-direction:column;padding:18px}}
 .olink{display:inline-block;margin-top:12px;padding:8px 18px;border-radius:999px;text-decoration:none;font-weight:700;color:#0a5a40;background:rgba(255,255,255,.7);border:1px solid var(--edge);box-shadow:var(--shadow)}
+
+/* acceptance step */
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.reg .terms{display:block;font-size:13.5px;margin:-2px 0 12px}
+footer .legal{margin:12px 0 0;font-size:14px}
+footer .legal a{font-weight:700}
+.upd{max-width:760px;margin:0 auto;text-align:start}
+.upd ul{margin:0;padding-inline-start:22px}
+.upd li{margin:0 0 10px}
+.upd li:last-child{margin-bottom:0}
 </style>
 </head>
 <body>
@@ -289,6 +299,8 @@ footer{color:#4a5f56}
     <label><span data-l="ar">البريد الإلكتروني</span><span data-l="en">Email address</span><span data-l="fr">Adresse e-mail</span><span data-l="de">E-Mail-Adresse</span><input id="r_mail" dir="ltr" type="email" autocomplete="email" maxlength="120" required></label>
     <label><span data-l="ar">رقم واتساب بمفتاح الدولة</span><span data-l="en">WhatsApp number with country code</span><span data-l="fr">Numéro WhatsApp avec indicatif du pays</span><span data-l="de">WhatsApp-Nummer mit Ländervorwahl</span><input id="r_phone" dir="ltr" type="tel" inputmode="tel" autocomplete="tel" placeholder="+201001234567" maxlength="20" required></label>
     <input id="r_web" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" aria-hidden="true">
+    <label class="chk"><input type="checkbox" id="r_terms"><span><span data-l="ar">أوافق على شروط الاستخدام (الإصدار 1.0).</span><span data-l="en">I accept the terms of use (version 1.0).</span><span data-l="fr">J’accepte les conditions d’utilisation (version 1.0, texte arabe et anglais).</span><span data-l="de">Ich akzeptiere die Nutzungsbedingungen (Version 1.0, arabischer und englischer Text).</span></span></label>
+    <p class="terms"><a href="/terms.html" target="_blank" rel="noopener"><span data-l="ar">اقرأ شروط الاستخدام كاملة</span><span data-l="en">Read the full terms of use</span><span data-l="fr">Lire les conditions d’utilisation complètes</span><span data-l="de">Nutzungsbedingungen vollständig lesen</span></a></p>
     <label class="chk"><input type="checkbox" id="r_ok"><span><span data-l="ar">أوافق على حفظ هذه البيانات لدى المطوّر للدعم الفني. محادثاتي وملفاتي لا تُرسل.</span><span data-l="en">I agree that the developer stores these details for technical support. My chats and files are not sent.</span><span data-l="fr">J’accepte que le développeur conserve ces informations pour le support technique. Mes discussions et mes fichiers ne sont pas envoyés.</span><span data-l="de">Ich bin einverstanden, dass der Entwickler diese Angaben für den technischen Support speichert. Meine Chats und Dateien werden nicht gesendet.</span></span></label>
     <div id="r_err" class="rerr" role="alert"></div>
     <button class="btn" id="r_go" type="submit"><span data-l="ar">تسجيل وإظهار رابط التنزيل</span><span data-l="en">Register and show the download link</span><span data-l="fr">S’inscrire et afficher le lien de téléchargement</span><span data-l="de">Registrieren und Download-Link anzeigen</span></button>
@@ -316,6 +328,16 @@ footer{color:#4a5f56}
   <div class="note"><span data-l="ar">للتحقق من سلامة الملف بعد التنزيل، افتح PowerShell في مجلد التنزيل واكتب: <code>Get-FileHash WAMineD_Setup_*.zip</code> ثم قارن الناتج بقيمة SHA-256 أعلاه.</span><span data-l="en">To check the file after downloading, open PowerShell in the download folder and run <code>Get-FileHash WAMineD_Setup_*.zip</code>, then compare the result with the SHA-256 value above.</span><span data-l="fr">Pour vérifier le fichier après le téléchargement, ouvrez PowerShell dans le dossier de téléchargement et lancez <code>Get-FileHash WAMineD_Setup_*.zip</code>, puis comparez le résultat avec la valeur SHA-256 ci-dessus.</span><span data-l="de">Um die Datei nach dem Download zu prüfen, öffnen Sie PowerShell im Download-Ordner, führen Sie <code>Get-FileHash WAMineD_Setup_*.zip</code> aus und vergleichen Sie das Ergebnis mit dem SHA-256-Wert oben.</span></div>
 </div></section>
 
+<section id="updating"><div class="wrap">
+  <h2><span data-l="ar">التحديث</span><span data-l="en">Updating</span><span data-l="fr">Mise à jour</span><span data-l="de">Aktualisieren</span></h2>
+  <p class="sub"><span data-l="ar">لو نزّلت البرنامج قبل كده، مش محتاج ملف تحديث منفصل. نزّل النسخة الجديدة من نفس الصفحة، فك ضغط الملف كله، وشغّل ملف التثبيت اللي جوه الحزمة (اسمه مكتوب في خطوات التثبيت اللي فوق).</span><span data-l="en">If you installed the program before, you do not need a separate update file. Download the new version from this page, extract the whole file, then run the setup file inside the package (the install steps above name the exact file for this release).</span><span data-l="fr">Si vous avez déjà installé le programme, vous n’avez pas besoin d’un fichier de mise à jour séparé. Téléchargez la nouvelle version depuis cette page, extrayez tout le fichier, puis lancez le fichier d’installation qui se trouve dans le paquet (les étapes d’installation ci-dessus donnent son nom exact pour cette version).</span><span data-l="de">Wenn Sie das Programm bereits installiert haben, brauchen Sie keine eigene Updatedatei. Laden Sie die neue Version von dieser Seite herunter, entpacken Sie die ganze Datei und starten Sie dann die Installationsdatei aus dem Paket (die Installationsschritte oben nennen den genauen Dateinamen dieser Version).</span></p>
+  <div class="upd card">
+    <ul data-l="ar"><li>التثبيت بيستبدل البرنامج ويسيب بياناتك وإعداداتك زي ما هي، مش هتعيد الاستيراد ولا تدخل الكود تاني.</li><li>لازم تفك ضغط الملف كله الأول. لو شغّلت ملف التثبيت من جوه الـ zip هتطلعلك رسالة إن مجلد files مش موجود.</li><li>عشان تعرف إنت على أي إصدار: افتح البرنامج واضغط على رقم الإصدار اللي فوق، هيقولك لو فيه نسخة أحدث ويفتحلك صفحة التحميل.</li></ul>
+    <ul data-l="en"><li>Installing replaces the program and keeps your data and settings exactly as they are. No re-import, and no need to enter your code again.</li><li>Extract the whole zip first. Running the setup file straight from inside the zip shows an error that the files folder is missing.</li><li>To see which version you are on, open the program and click the version number at the top. It tells you if a newer version exists and opens the download page.</li></ul>
+    <ul data-l="fr"><li>L’installation remplace le programme et conserve vos données et vos réglages tels quels. Aucune réimportation, et aucun besoin de saisir de nouveau votre code.</li><li>Extrayez d’abord tout le zip. Lancer le fichier d’installation directement depuis l’intérieur du zip affiche une erreur indiquant que le dossier files est manquant.</li><li>Pour savoir quelle version vous utilisez, ouvrez le programme et cliquez sur le numéro de version en haut. Il vous dit si une version plus récente existe et ouvre la page de téléchargement.</li></ul>
+    <ul data-l="de"><li>Die Installation ersetzt das Programm und lässt Ihre Daten und Einstellungen unverändert. Kein erneuter Import, und Ihr Code muss nicht noch einmal eingegeben werden.</li><li>Entpacken Sie zuerst die ganze Zip-Datei. Wenn Sie die Installationsdatei direkt aus dem Zip starten, erscheint eine Fehlermeldung, dass der Ordner files fehlt.</li><li>Welche Version Sie haben, sehen Sie im Programm: Klicken Sie oben auf die Versionsnummer. Sie zeigt an, ob eine neuere Version vorliegt, und öffnet die Download-Seite.</li></ul>
+  </div>
+</div></section>
 <section id="origin"><div class="wrap"><div class="origin">
   <div class="oic">🎓</div>
   <div><h3><span data-l="ar">من بحث الدكتوراه إلى برنامج</span><span data-l="en">From PhD research to a product</span><span data-l="fr">De la recherche doctorale au logiciel</span><span data-l="de">Von der Doktorarbeit zum Programm</span></h3>
@@ -344,6 +366,7 @@ footer{color:#4a5f56}
 <footer><div class="wrap">
   <div data-l="ar">كافة الحقوق محفوظة لمطوّر WA Mine&amp;D <b>«د. م./ أحمد الرفاعى»</b><br>للتواصل والدعم الفني: <span class="tel">+201028280000</span>، <a class="tel" href="mailto:support@wamined.com">support@wamined.com</a></div>
   <div data-l="en">All rights reserved to the developer of WA Mine&amp;D<br>Contact &amp; technical support: <span class="tel">+201028280000</span>, <a class="tel" href="mailto:support@wamined.com">support@wamined.com</a></div><div data-l="fr">Tous droits réservés au développeur de WA Mine&amp;D<br>Contact et support technique : <span class="tel">+201028280000</span>, <a class="tel" href="mailto:support@wamined.com">support@wamined.com</a></div><div data-l="de">Alle Rechte beim Entwickler von WA Mine&amp;D<br>Kontakt &amp; technischer Support: <span class="tel">+201028280000</span>, <a class="tel" href="mailto:support@wamined.com">support@wamined.com</a></div>
+  <p class="legal"><a href="/terms.html"><span data-l="ar">شروط الاستخدام</span><span data-l="en">Terms of use</span><span data-l="fr">Conditions d’utilisation</span><span data-l="de">Nutzungsbedingungen</span></a></p>
 </div></footer>
 
 <script>
@@ -359,28 +382,33 @@ footer{color:#4a5f56}
 (function () {
   var API = window.REG_API || '/api';
   var f = document.getElementById('reg'), box = document.getElementById('dlbox'), dl = document.getElementById('dl'), er = document.getElementById('r_err'), go = document.getElementById('r_go');
+  var terms = document.getElementById('r_terms'), TERMS_VERSION = '1.0-2026-12-29';
+  function gate() { go.disabled = !terms.checked; }
+  terms.addEventListener('change', gate);
+  gate();
   var $ = function (i) { return document.getElementById(i); }, li = function () { return Math.max(0, ['ar', 'en', 'fr', 'de'].indexOf(document.documentElement.lang)); };
   var M = {name: ['اكتب اسمك الكامل', 'Enter your full name', 'Saisissez votre nom complet', 'Geben Sie Ihren vollständigen Namen ein'], username: ['اسم المستخدم: ثلاثة أحرف لاتينية أو أرقام على الأقل، بلا مسافات', 'Username: at least three Latin letters or digits, no spaces', 'Nom d’utilisateur : au moins trois lettres latines ou chiffres, sans espaces', 'Benutzername: mindestens drei lateinische Buchstaben oder Ziffern, ohne Leerzeichen'],
     email: ['اكتب بريداً إلكترونياً صحيحاً', 'Enter a valid email address', 'Saisissez une adresse e-mail valide', 'Geben Sie eine gültige E-Mail-Adresse ein'], phone: ['اكتب رقم واتساب بمفتاح الدولة، مثل ‎+201001234567', 'Enter the WhatsApp number with country code, e.g. +201001234567', 'Saisissez le numéro WhatsApp avec l’indicatif du pays, par ex. +201001234567', 'Geben Sie die WhatsApp-Nummer mit Ländervorwahl ein, z. B. +201001234567'],
-    agree: ['علِّم على الموافقة أولاً', 'Tick the consent box first', 'Cochez d’abord la case d’accord', 'Setzen Sie zuerst das Häkchen bei der Einwilligung'], rate: ['محاولات كثيرة من هذا الاتصال. حاول بعد ساعة', 'Too many attempts from this connection. Try again in an hour', 'Trop de tentatives depuis cette connexion. Réessayez dans une heure', 'Zu viele Versuche von diesem Anschluss. Versuchen Sie es in einer Stunde erneut'],
+    agree: ['علِّم على الموافقة أولاً', 'Tick the consent box first', 'Cochez d’abord la case d’accord', 'Setzen Sie zuerst das Häkchen bei der Einwilligung'], terms: ['وافق على شروط الاستخدام أولاً', 'Accept the terms of use first', 'Acceptez d’abord les conditions d’utilisation', 'Akzeptieren Sie zuerst die Nutzungsbedingungen'], rate: ['محاولات كثيرة من هذا الاتصال. حاول بعد ساعة', 'Too many attempts from this connection. Try again in an hour', 'Trop de tentatives depuis cette connexion. Réessayez dans une heure', 'Zu viele Versuche von diesem Anschluss. Versuchen Sie es in einer Stunde erneut'],
     net: ['تعذّر الوصول إلى خدمة التسجيل. تحقق من الإنترنت ثم حاول', 'Could not reach the registration service. Check your connection and try again', 'Service d’inscription injoignable. Vérifiez votre connexion et réessayez', 'Der Registrierungsdienst ist nicht erreichbar. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut'],
     other: ['تعذّر التسجيل الآن. حاول بعد قليل أو راسل الدعم الفني', 'Registration failed for now. Try again shortly or contact support', 'Inscription impossible pour le moment. Réessayez bientôt ou contactez le support', 'Registrierung derzeit nicht möglich. Versuchen Sie es gleich noch einmal oder wenden Sie sich an den Support']};
   function show(url) { f.hidden = true; box.hidden = false; dl.href = url; }
-  function fail(k) { var m = M[k] || M.other; er.textContent = '⛔ ' + (m[li()] || m[1]); go.disabled = false; }
-  try { var u = localStorage.getItem('reg_url'); if (u && /^(https:\/\/|\/api\/download\?)/.test(u)) show(u); } catch (e) {}
+  function fail(k) { var m = M[k] || M.other; er.textContent = '⛔ ' + (m[li()] || m[1]); gate(); }
+  try { var u = localStorage.getItem('reg_url'), tv = localStorage.getItem('terms_version'); if (u && tv === TERMS_VERSION && /^(https:\/\/|\/api\/download\?)/.test(u)) show(u); } catch (e) {}
   try { if (!sessionStorage.getItem('hit')) { sessionStorage.setItem('hit', '1'); fetch(API + '/hit', {method: 'POST'}).catch(function () {}); } } catch (e) {}
   f.addEventListener('submit', function (e) {
     e.preventDefault(); er.textContent = '';
-    var d = {name: $('r_name').value.trim(), username: $('r_user').value.trim(), email: $('r_mail').value.trim(), phone: $('r_phone').value.trim(), agree: $('r_ok').checked, website: $('r_web').value, lang: document.documentElement.lang};
+    var d = {name: $('r_name').value.trim(), username: $('r_user').value.trim(), email: $('r_mail').value.trim(), phone: $('r_phone').value.trim(), agree: $('r_ok').checked, terms: terms.checked, terms_version: TERMS_VERSION, website: $('r_web').value, lang: document.documentElement.lang};
     if (d.name.length < 3) return fail('name');
     if (!/^[A-Za-z0-9_.\-]{3,40}$/.test(d.username)) return fail('username');
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(d.email)) return fail('email');
     var n = d.phone.replace(/\D/g, ''); if (n.length < 10 || n.length > 15) return fail('phone');
     if (!d.agree) return fail('agree');
+    if (!d.terms) return fail('terms');
     go.disabled = true;
     fetch(API + '/register', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(d)})
       .then(function (r) { return r.json().then(function (j) { return [r.status, j]; }); })
-      .then(function (x) { var j = x[1]; if (j && j.ok && j.url) { try { localStorage.setItem('reg_url', j.url); } catch (e) {} show(j.url); } else fail(j && j.error); })
+      .then(function (x) { var j = x[1]; if (j && j.ok && j.url) { try { localStorage.setItem('reg_url', j.url); localStorage.setItem('terms_version', TERMS_VERSION); } catch (e) {} show(j.url); } else fail(j && j.error); })
       .catch(function () { fail('net'); });
   });
 })();

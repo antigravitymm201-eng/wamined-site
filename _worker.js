@@ -1,4 +1,5 @@
 // WA Mine&D — خدمة التسجيل قبل التنزيل (Cloudflare Pages: هذا الملف _worker.js بجوار index.html + قاعدة D1)
+// الشروط:  لا تسجيل ولا رابط تنزيل بلا terms === true؛ ويُخزَّن terms_version و terms_accepted_at مع الصفّ.
 // الروابط:  POST /api/register  يسجّل ويردّ رابط التنزيل   ·   POST /api/hit  يعدّ زيارة   ·   GET /api/download  يعدّ التنزيل ثم يحوّل إلى الملف   ·   GET /admin  لوحة المطوّر (بكلمة سر)   ·   GET /admin.csv  تصدير لإكسل
 // الإعداد في لوحة Cloudflare (مشروع Pages ← Settings):  Binding لقاعدة D1 باسم DB   ·   Secret باسم ADMIN_KEY (كلمة سر اللوحة)
 // اختياري: Variable باسم DOWNLOAD_URL إن تغيّر رابط الحزمة.
@@ -8,8 +9,15 @@ let ready = false;
 
 async function init(env) {
   if (ready) return;
-  await env.DB.prepare('CREATE TABLE IF NOT EXISTS registrations (id INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT NOT NULL, name TEXT NOT NULL, username TEXT NOT NULL, email TEXT NOT NULL, phone TEXT NOT NULL, lang TEXT, country TEXT, iph TEXT, note TEXT)').run();
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS registrations (id INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT NOT NULL, name TEXT NOT NULL, username TEXT NOT NULL, email TEXT NOT NULL, phone TEXT NOT NULL, lang TEXT, country TEXT, iph TEXT, note TEXT, terms_accepted INTEGER NOT NULL DEFAULT 0, terms_version TEXT, terms_accepted_at TEXT)').run();
   await env.DB.prepare('CREATE INDEX IF NOT EXISTS ix_reg_iph ON registrations (iph, at)').run();
+  // ترقيةٌ إضافية على جدولٍ فيه صفوفٌ حقيقية: أعمدةٌ جديدة فقط، بلا إعادة بناء. خطأ "duplicate column" متوقّع ويُهمَل.
+  // DEFAULT 1 هنا مقصود: مَن سجّل قبل هذا التغيير يبقى رابطُه عاملاً (بندُ استحقاقٍ سابق)، والقاعدة الجديدة تُنشأ بـ DEFAULT 0.
+  for (const sql of [
+    'ALTER TABLE registrations ADD COLUMN terms_accepted INTEGER NOT NULL DEFAULT 1',
+    'ALTER TABLE registrations ADD COLUMN terms_version TEXT',
+    'ALTER TABLE registrations ADD COLUMN terms_accepted_at TEXT'
+  ]) { try { await env.DB.prepare(sql).run(); } catch (e) {} }
   await env.DB.prepare('CREATE TABLE IF NOT EXISTS stats (day TEXT NOT NULL, k TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, k))').run();      // أعدادٌ يومية فقط: لا عنوانَ ولا هويّة
   await env.DB.prepare('CREATE TABLE IF NOT EXISTS downloads (id INTEGER PRIMARY KEY AUTOINCREMENT, reg_id INTEGER NOT NULL, at TEXT NOT NULL)').run();
   await env.DB.prepare('CREATE INDEX IF NOT EXISTS ix_dl_reg ON downloads (reg_id)').run();
@@ -34,7 +42,7 @@ async function register(req, env, cors) {
   if (!d || typeof d !== 'object') return json({error: 'bad'}, 400, cors);
   const one = k => String(d[k] == null ? '' : d[k]).trim();
   const url = env.DOWNLOAD_URL || DEFAULT_URL;
-  if (one('website')) return json({ok: true, url: url}, 200, cors);          // خانةٌ مخفيّة لا يملؤها إلا آليّ
+  if (one('website')) return json({ok: true, url: '/#download'}, 200, cors);   // فخُّ الآليّات: يرى نجاحاً ولا يحصل على ملف ولا على رابطٍ مباشر
   const name = one('name').slice(0, 80), username = one('username').slice(0, 40), email = one('email').slice(0, 120).toLowerCase();
   const phone = one('phone').replace(/\D/g, '');
   if (name.length < 3) return json({error: 'name'}, 400, cors);
@@ -42,15 +50,17 @@ async function register(req, env, cors) {
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) return json({error: 'email'}, 400, cors);
   if (phone.length < 10 || phone.length > 15) return json({error: 'phone'}, 400, cors);
   if (d.agree !== true) return json({error: 'agree'}, 400, cors);
+  if (d.terms !== true) return json({error: 'terms'}, 400, cors);          // لا تسجيل بلا قبول شروط الاستخدام
   await init(env);
   const ip = req.headers.get('CF-Connecting-IP') || '';
   const iph = (await sha(ip + '|' + (env.ADMIN_KEY || ''))).slice(0, 16);   // بصمةٌ لا العنوانُ نفسُه: لحدّ التكرار فقط
   const hourAgo = new Date(Date.now() - 3600e3).toISOString();
   const cnt = await env.DB.prepare('SELECT COUNT(*) AS n FROM registrations WHERE iph = ? AND at > ?').bind(iph, hourAgo).first();
   if (cnt && cnt.n >= 5) return json({error: 'rate'}, 429, cors);
-  const lang = one('lang').slice(0, 5), country = (req.cf && req.cf.country) || '';
-  const ins = await env.DB.prepare('INSERT INTO registrations (at, name, username, email, phone, lang, country, iph) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
-    .bind(new Date().toISOString(), name, username, email, phone, lang, country, iph).run();
+  const lang = one('lang').slice(0, 5), country = (req.cf && req.cf.country) || '', termsVersion = one('terms_version').slice(0, 32);
+  const at = new Date().toISOString(), termsAccepted = d.terms === true ? 1 : 0;   // القيمة تُكتب صراحةً، لا اعتماداً على افتراضيّ العمود
+  const ins = await env.DB.prepare('INSERT INTO registrations (at, name, username, email, phone, lang, country, iph, terms_accepted, terms_version, terms_accepted_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+    .bind(at, name, username, email, phone, lang, country, iph, termsAccepted, termsVersion, at).run();
   await bump(env, 'register');
   const id = ins && ins.meta && ins.meta.last_row_id;
   if (!id) return json({ok: true, url: url}, 200, cors);
@@ -118,6 +128,8 @@ export default {
         const url = env.DOWNLOAD_URL || DEFAULT_URL, m = /^(\d{1,12})\.([0-9a-f]{24})$/.exec(u.searchParams.get('r') || '');
         if (!m || !env.DB || (await dlsig(env, m[1])) !== m[2]) return Response.redirect(new URL('/#download', u).toString(), 302);      // بلا تسجيلٍ صحيح: إلى النموذج
         await init(env);
+        const row = await env.DB.prepare('SELECT terms_accepted FROM registrations WHERE id = ?').bind(Number(m[1])).first();
+        if (!row || Number(row.terms_accepted) !== 1) return Response.redirect(new URL('/#download', u).toString(), 302);   // صفٌّ بلا قبول الشروط لا يُسلَّم ملفاً
         await env.DB.prepare('INSERT INTO downloads (reg_id, at) VALUES (?, ?)').bind(Number(m[1]), new Date().toISOString()).run();
         await bump(env, 'download');
         return new Response(null, {status: 302, headers: {'Location': url, 'Cache-Control': 'no-store'}});
