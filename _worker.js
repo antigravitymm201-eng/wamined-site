@@ -4,7 +4,7 @@
 // الإعداد في لوحة Cloudflare (مشروع Pages ← Settings):  Binding لقاعدة D1 باسم DB   ·   Secret باسم ADMIN_KEY (كلمة سر اللوحة)
 // اختياري: Variable باسم DOWNLOAD_URL إن تغيّر رابط الحزمة.
 const ORIGINS = ['https://wamined.com', 'https://www.wamined.com'];
-const DEFAULT_URL = 'https://files.wamined.com/WAMineD_Setup_1.5.0.zip?v=bcfabfc25613';
+const DEFAULT_URL = 'https://files.wamined.com/WAMineD_Setup_1.5.1.zip?v=c9e3604e6dca';
 let ready = false;
 
 async function init(env) {
